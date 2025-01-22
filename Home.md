@@ -1,0 +1,7 @@
+Welcome to the SYS-265 wiki!
+
+This landing page will be updated once I have some less homework to do :P
+
+In the mean time, here is a funny cat
+
+![cat dance](https://media.tenor.com/NcCe__ZKe9oAAAAM/dancing-cat-cat-meme.gif)
