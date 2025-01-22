@@ -109,7 +109,7 @@ Containers package software and applications to run consistently across differen
 ### DevOps
 DevOps integrates "development" and "operations" to enhance collaboration, efficiency, and automation within IT teams. This approach often employs continuous integration and deployment to automate repetitive tasks, such as provisioning virtual machines. DevOps also focuses on automating monitoring processes, like setting up alerts for security events.
 
-**Source**: [TechTarget on DevOps](https://www.techtarget.com/searchitoperations/definition/DevOps)
+**Source**: [AWS on DevOps](https://aws.amazon.com/devops/what-is-devops/)
 
 ---
 
