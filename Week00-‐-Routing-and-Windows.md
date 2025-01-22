@@ -35,3 +35,22 @@ The final architecture included appropriate IP configurations and ensured connec
 - Renamed the computer to `ad01-yourname` and installed Active Directory using PowerShell:
   ```powershell
   Install-ADDSForest -DomainName "yourfirstname.local"
+
+
+# New Commands Used
+
+1. ` Get-ADComputer -Filter * `
+
+- This command lists all computers joined to the domain.
+
+2. ` Get-ADUser -Filter * | Select-Object Name `
+
+- Retrieves user objects from Active Directory.
+
+3. ` Get-DnsServerResourceRecord -ZoneName "yourfirstname.local" `
+
+- Retrieves DNS resource records from a specified DNS zone on a DNS server
+
+4. ` Get-DnsServerResourceRecord -ZoneName "10.in-addr.arpa" -Node "5" `
+
+- Retrieves DNS resource records from a specific DNS zone or node.
