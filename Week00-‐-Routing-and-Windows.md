@@ -6,6 +6,8 @@ Key objectives included configuring a pfSense firewall, setting up Windows 10 an
 
 # Lab Architecture
 
+![image](https://github.com/user-attachments/assets/3e8016b7-24a6-4735-a5c4-ed3c5351d708)
+
 The lab environment included the following components:
 - **FW01 (pfSense Firewall)**: Routing traffic between the LAN and WAN.
 - **WKS01 (Windows 10)**: A workstation configured with a static IP and connected to the LAN.
@@ -25,10 +27,14 @@ The final architecture included appropriate IP configurations and ensured connec
   - Domain: `yourfirstname.local`
   - Unchecked "Block RFC1918 Private Networks."
 
+---
+
 ### 2. Configure WKS01 (Windows 10 Workstation)
 - Created a new local administrator account.
 - Assigned a static IP of `10.0.5.100`, subnet mask `255.255.255.0`, gateway `10.0.5.2`, and DNS `10.0.5.2`.
 - Verified connectivity by pinging `10.0.5.2` and resolving external domains.
+
+---
 
 ### 3. Configure AD01 (Server Core)
 - Set the IP address to `10.0.5.5`, subnet mask `255.255.255.0`, gateway `10.0.5.2`, and DNS `10.0.5.2`.
@@ -36,21 +42,78 @@ The final architecture included appropriate IP configurations and ensured connec
   ```powershell
   Install-ADDSForest -DomainName "yourfirstname.local"
 
+---
+
+### 4. Management Server (MGMT01)
+
+- **Configured Server 2019 with GUI**:
+  - IP: `10.0.5.10`
+  - Gateway: `10.0.5.2`
+  - DNS: `10.0.5.2`
+  - Hostname: `mgmt01-yourname`.
+- **Domain Integration**:
+  - Joined the domain and added `ad01` to the list of managed servers via Server Manager.
+- **Remote Management**:
+  - Installed features to enable remote management of other servers.
+
+---
+
+### 5. Domain and DNS Configuration
+
+- **Created Domain Users**:
+  - `first.lastname`
+  - `first.lastname-adm` (added to Domain Admins group).
+- **DNS Configuration**:
+  - Added a reverse lookup zone for `10.0.5.x`.
+  - Created the following DNS records:
+    - **A Records**:
+      - `fw01`
+      - `ad01`
+      - `mgmt01`
+    - **PTR Records**:
+      - Associated `fw01`, `ad01`, and `mgmt01` with their respective IP addresses.
+
 
 # New Commands Used
 
-1. ` Get-ADComputer -Filter * `
+```powershell
+Get-ADComputer -Filter * 
 
 - This command lists all computers joined to the domain.
 
-2. ` Get-ADUser -Filter * | Select-Object Name `
+
+Get-ADUser -Filter * | Select-Object Name 
 
 - Retrieves user objects from Active Directory.
 
-3. ` Get-DnsServerResourceRecord -ZoneName "yourfirstname.local" `
+
+ Get-DnsServerResourceRecord -ZoneName "yourfirstname.local" 
 
 - Retrieves DNS resource records from a specified DNS zone on a DNS server
 
-4. ` Get-DnsServerResourceRecord -ZoneName "10.in-addr.arpa" -Node "5" `
+
+Get-DnsServerResourceRecord -ZoneName "10.in-addr.arpa" -Node "5" 
 
 - Retrieves DNS resource records from a specific DNS zone or node.
+```
+
+## Further Research
+
+### Containerization
+Containers package software and applications to run consistently across different machines without including their own operating system. Instead, they use the host machine's OS kernel, making them lightweight, portable, and efficient. Containers provide isolated environments ideal for testing and deployment. Popular container platforms include Docker and Kubernetes.
+
+**Source**: [IBM on Containerization](https://www.ibm.com/topics/containerization)
+
+---
+
+### DevOps
+DevOps integrates "development" and "operations" to enhance collaboration, efficiency, and automation within IT teams. This approach often employs continuous integration and deployment to automate repetitive tasks, such as provisioning virtual machines. DevOps also focuses on automating monitoring processes, like setting up alerts for security events.
+
+**Source**: [TechTarget on DevOps](https://www.techtarget.com/searchitoperations/definition/DevOps)
+
+---
+
+### Windows Server Core
+Windows Server Core is a streamlined, CLI-only version of Windows Server designed for efficiency. It reduces resource usage by omitting the GUI, as most interactions occur remotely via tools like PowerShell, RSAT, or SSH. This approach minimizes memory and performance overhead while maintaining essential server functionality.
+
+**Source**: [Microsoft Documentation on Server Core](https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core)
