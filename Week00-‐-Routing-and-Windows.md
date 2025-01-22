@@ -102,7 +102,7 @@ Get-DnsServerResourceRecord -ZoneName "10.in-addr.arpa" -Node "5"
 ### Containerization
 Containers package software and applications to run consistently across different machines without including their own operating system. Instead, they use the host machine's OS kernel, making them lightweight, portable, and efficient. Containers provide isolated environments ideal for testing and deployment. Popular container platforms include Docker and Kubernetes.
 
-**Source**: [IBM on Containerization](https://www.ibm.com/topics/containerization)
+**Source**: [Kubernetes on Containerization](https://kubernetes.io/docs/concepts/containers/)
 
 ---
 
