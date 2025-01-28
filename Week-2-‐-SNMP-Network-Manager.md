@@ -6,12 +6,16 @@ This lab focused on configuring SNMP services across multiple systems (`fw01`, `
 What is SNMP
 -
 
-Simply put (kek) SNMP stands for Simple Network Management Protocol which is a service that can continuously monitor a system/domain/network. It is able to alert anyone with the right credentials when something like a CPU is hitting its threshold or whenever a login attempt failed. 
+Simply put (kek) SNMP stands for [Simple Network Management Protocol](https://www.thousandeyes.com/learning/techtorials/snmp-simple-network-management-protocol#:~:text=What%20is%20SNMP%3F,devices%20in%20Internet%20Protocol%20networks.) which is a service that can continuously monitor a system/domain/network. It is able to alert anyone with the right credentials when something like a CPU is hitting its threshold or whenever a login attempt failed. 
 
 This is amazing for keeping tabs on your hardware when it comes to various system health issues like too much storage space being taken up or if something is just generally malfunctioning (like temps as well).
 
-Other systems like Sensu are used as a form of network management as well. There are plenty of other services out there that are free and open source as well. 
+Other systems like `Sensu` are used as a form of network management as well. There are plenty of other services out there that are free and open source as well. 
 
+SNMP also utilizes:
+
+- port 161/UDP to listen and port 161/UDP to respond to events that it is looking out for (using traps)
+- SNMP uses a `community string`  
 ---
 
 ## Prerequisites
