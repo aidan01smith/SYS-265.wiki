@@ -71,7 +71,7 @@ sudo yum install net-snmp-utils
 3. **Verify SNMP Connectivity**:
    - Use `snmpwalk` to query `fw01`:
      ```bash
-     snmpwalk -v2c -c yourname-community fw01-yourname system
+     snmpwalk -Os -c SYS265 -v2c fw01-yourname system
      ```
    - Confirm the output includes system uptime and other SNMP data.
 
@@ -79,26 +79,27 @@ sudo yum install net-snmp-utils
 
 ### Step 3: Configuring SNMP on `web01`
 1. **Install SNMP Daemon**:
-   - SSH into `web01` and run:
+   - SSH into `web01` (using a named user) and run:
      ```bash
-     sudo apt update
-     sudo apt install snmpd
+     sudo apt install net-snmpd-utils net-snmp
      ```
 2. **Edit Configuration File**:
    - Backup the default configuration:
      ```bash
      sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.bak
      ```
-   - Create a new configuration file:
+   - Remake the original configuration file (and delete everything from it):
      ```bash
-     sudo nano /etc/snmp/snmpd.conf
+     sudo vi /etc/snmp/snmpd.conf
      ```
+        - while in `vi` you can type `gg` and then `dG` to clear the text from an entire file. `gg` puts you at the very top of the file and then `dG` deletes everything that comes after it. 
    - Add the following lines:
-     ```
-     rocommunity yourname-community nmon01-ip
-     syslocation "Lab Location"
-     syscontact "Your Name"
-     ```
+    ```
+    com2sec myNetwork 10.0.5.0/24 SYS265
+    group myROGroup v2c myNetwork
+    view all included .1 80
+    access myROGroup "" any noauth exact all none none
+    ```
 3. **Enable and Test SNMP**:
    - Start and enable SNMP service:
      ```bash
@@ -107,11 +108,17 @@ sudo yum install net-snmp-utils
      ```
    - Allow UDP port 161 through the firewall:
      ```bash
-     sudo ufw allow 161/udp
+     sudo firewall-cmd --add-port=161/udp --permanent
+     sudo firewall-cmd --add-port=162/udp --permanent
+     sudo firewall-cmd --reload
      ```
    - Query `web01` from `nmon01` to verify:
      ```bash
-     snmpwalk -v2c -c yourname-community web01-yourname system
+     nslookup 10.0.5.200
+     ```
+
+     ```bash
+     snmpwalk -Os -c SYS265 -v2c web01-yourname system
      ```
 
 ---
@@ -119,17 +126,30 @@ sudo yum install net-snmp-utils
 ### Step 4: Configuring SNMP on `ad01`
 1. **Install SNMP Service**:
    - Log in to `MGMT01` and open Server Manager.
-   - Install the SNMP Service and SNMP Tools on `ad01` via remote management.
+
+![image](https://github.com/user-attachments/assets/f721e01a-1c5a-4343-af3b-052836692862)
+
+   - Install the SNMP Service and SNMP Tools on `ad01` via the features wizard under "features".
+
 2. **Configure SNMP Properties**:
-   - In the SNMP service properties on `ad01`, set the following:
-     - Community String: `yourname-community`.
-     - Allow SNMP queries only from `nmon01`.
+
+- Go to the Computer Management application for AD01 and locate Services and Applications, then click on services and find SNMP Service within the list of services. 
+   - In the SNMP services properties on `ad01`, set the following:
+     - Community String: `SYS265`.
+     - Allow SNMP queries only from `nmon01-yourname`.
+     - Don't forget to hit apply to change the settings and restart the service when you exit the window. 
+
+![image](https://github.com/user-attachments/assets/90af3f49-465f-4e7e-9de6-4596a510117b)
+
+`side note, but you should probably enable these services on MGMT01 as well :)`
+
 3. **Enable Remote Management**:
    - Use PowerShell on `MGMT01` to adjust the firewall on `ad01`:
+     
      ```powershell
-     Enter-PSSession -ComputerName ad01-yourname
-     Enable-NetFirewallRule -Group "Remote Event Log Management"
-     Exit-PSSession
+     Enter-PSSession -ComputerName ad01-yourname -Credential yourname\administrator
+     Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True
+     Exit
      ```
 4. **Test SNMP**:
    - From `nmon01`, query `ad01`:
