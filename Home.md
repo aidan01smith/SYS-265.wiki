@@ -1,5 +1,8 @@
 Welcome to the SYS-265 wiki!
 
+[Week00 ‐ Routing and Windows]
+
+
 This landing page will be updated once I have some less homework to do :P
 
 In the mean time, here is a funny cat
