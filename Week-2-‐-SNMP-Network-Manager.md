@@ -163,7 +163,7 @@ sudo yum install net-snmp-utils
 1. **Run `tcpdump` on `web01`**:
    - Start a packet capture on `web01`:
      ```bash
-     sudo tcpdump -i eth0 port 161 -c 10 -A
+     sudo tcpdump -i eth192 port 161 -c10 -AAA
      ```
 2. **Query `web01` from `nmon01`**:
    - Execute the SNMP query:
@@ -199,6 +199,6 @@ This lab demonstrated the configuration and usage of SNMP for network management
 1. `snmpwalk` more specifically `snmpwalk -Os -c SYS265 -v2c ad01-aidan system`
     - Used to retrieve SNMP data from `fw01`. The output included system uptime and network statistics. Verified hostname with `nslookup`.
 
-2. `tcpdump -i eth0 port 161 -c 10 -A`
+2. `tcpdump -i eth192 port 161 -c10 -AAA`
 
     - Used to capture SNMP traffic:
