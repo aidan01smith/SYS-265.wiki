@@ -15,7 +15,7 @@ Other systems like `Sensu` are used as a form of network management as well. The
 SNMP also utilizes:
 
 - port 161/UDP to listen and port 161/UDP to respond to events that it is looking out for (using traps)
-- SNMP uses a `community string`  
+- `community strings` act as a password for SNMP which is read in clear text and is automatically public. In this lab (and in may other cases), we use it to access READ-ONLY data.
 ---
 
 ## Prerequisites
@@ -41,20 +41,34 @@ Before starting the lab:
      - **Enable SNMP Daemon**.
      - Community string: Set a secure string (e.g., `yourname-community`).
      - Bind SNMP to the LAN interface only.
-     - System Contact: Your name or email address.
+     - System Contact: Your name. 
+![image](https://github.com/user-attachments/assets/7b447614-d231-438b-b581-2553d8b02b89)
+
 2. **Restart SNMP Service**:
    - After saving changes, restart the SNMP service from the pfSense interface or CLI.
+
+![image](https://github.com/user-attachments/assets/c6912fc4-69ae-42a9-9dfd-0a94a1c90709)
+
+`Click the red arrow highlighted in the red box to restart the services. This is located at the top of the page`
+
 
 ---
 
 ### Step 2: Setting up `nmon01`
 1. **Install SNMP Client**:
-   - Log in to `nmon01` using SSH (via PuTTY or PowerShell):
-     ```bash
-     sudo apt update
-     sudo apt install snmp
-     ```
-2. **Verify SNMP Connectivity**:
+   - Log in to `nmon01` using SSH either through PuTTY or PowerShell (you should be able to do this by now) and download the necessary packages:
+
+```bash
+sudo yum install net-snmp-utils
+```
+
+2. **Setting Up web01 and nmon01 in AD**
+- For smooth sailing from here on out, we are going to want to add web01 as well as nmon01 to the Forward and Reverse Lookup Zones.
+    - Within the `AD01` server on your `Mgmt01` box, create new A records of both web01 and nmon01 making sure to add pointers.
+
+![image](https://github.com/user-attachments/assets/74c5257c-5d81-45e5-affe-6a86a7ae58a0)
+
+3. **Verify SNMP Connectivity**:
    - Use `snmpwalk` to query `fw01`:
      ```bash
      snmpwalk -v2c -c yourname-community fw01-yourname system
