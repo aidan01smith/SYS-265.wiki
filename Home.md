@@ -6,6 +6,8 @@ Check Out The Pages Below:
 
 [[Week02 ‐ SNMP Network Manager]]
 
+[[Week03 ‐ DHCP and Monit]]
+
 ___
 
 This landing page will be updated once I have some less homework to do :P
