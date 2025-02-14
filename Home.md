@@ -4,7 +4,7 @@ Check Out The Pages Below:
 
 [[Week00 ‐ Routing and Windows]]
 
-[[Week 2 ‐ SNMP Network Manager]]
+[[Week02 ‐ SNMP Network Manager]]
 
 ___
 
