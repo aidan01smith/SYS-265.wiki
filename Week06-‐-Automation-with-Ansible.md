@@ -133,7 +133,10 @@ ansible-playbook roles/webmin.yml
 Enable OpenSSH Server on `mgmt01`:
 
 ```powershell
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+# this command doesn't work on mgmt01 because that's just how it's configured. you HAVE to update the registry keys and then install openssh server that way instead and it's a huge pain in the ass
+
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 
 Start-Service sshd
 Set-Service -Name sshd -StartupType 'Automatic'
 ```
